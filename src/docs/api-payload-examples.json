@@ -1,0 +1,354 @@
+{
+  "description": "DDoS Shield API Payload Examples",
+  "version": "1.0.0",
+  
+  "event_payload": {
+    "description": "Network event structure sent via WebSocket/REST API",
+    "example": {
+      "event_id": "evt_1729257896_abc123def",
+      "timestamp": "2025-10-18T12:34:56.789Z",
+      "src_ip": "185.220.101.42",
+      "src_asn": "AS64512",
+      "src_country": "RU",
+      "dst_ip": "10.0.0.5",
+      "dst_port": 443,
+      "protocol": "TCP",
+      "packet_rate": 145820,
+      "byte_rate": 18500000,
+      "flow_hash": "sha256_9f86d081884c7d659a2feaa0c55ad015",
+      "model_score": 0.94,
+      "attack_type": "SYN_flood",
+      "status": "new",
+      "meta": {
+        "pcap_url": "https://storage.example.com/pcap/evt_1729257896_abc123def.pcap",
+        "notes": "",
+        "first_seen": "2025-10-18T12:34:45.123Z",
+        "packets_analyzed": 15820,
+        "unique_src_ips": 1,
+        "flags": ["SYN"],
+        "avg_packet_size": 127,
+        "entropy_score": 0.82
+      }
+    },
+    "fields": {
+      "event_id": "Unique event identifier (string)",
+      "timestamp": "ISO 8601 timestamp of event detection",
+      "src_ip": "Source IP address",
+      "src_asn": "Autonomous System Number",
+      "src_country": "ISO 3166-1 alpha-2 country code",
+      "dst_ip": "Destination IP address",
+      "dst_port": "Destination port number (integer)",
+      "protocol": "Network protocol (UDP|TCP|HTTP|ICMP)",
+      "packet_rate": "Packets per second (integer)",
+      "byte_rate": "Bytes per second (integer)",
+      "flow_hash": "Unique flow identifier",
+      "model_score": "ML confidence score (0.0-1.0)",
+      "attack_type": "Classification (UDP_flood|SYN_flood|HTTP_flooding|DNS_amplification|ICMP_flood|NTP_amplification)",
+      "status": "Alert status (new|acknowledged|mitigated|false_positive)",
+      "meta": "Additional metadata object"
+    }
+  },
+
+  "kpi_metrics_payload": {
+    "description": "Real-time KPI metrics for dashboard",
+    "example": {
+      "timestamp": "2025-10-18T12:35:00.000Z",
+      "activeAttacks": 12,
+      "packetsPerSec": 285420,
+      "requestsPerSec": 45823,
+      "blockedIPs": 156,
+      "modelPrecision": 0.952,
+      "trends": {
+        "activeAttacks": 8.5,
+        "packetsPerSec": 12.3,
+        "requestsPerSec": -3.2,
+        "blockedIPs": 15.7
+      }
+    }
+  },
+
+  "timeseries_payload": {
+    "description": "Time-series data for charts",
+    "example": [
+      {
+        "timestamp": "2025-10-18T12:30:00.000Z",
+        "packets": 185420,
+        "anomalyScore": 0.42,
+        "requests": 28934,
+        "bytes": 23500000
+      },
+      {
+        "timestamp": "2025-10-18T12:31:00.000Z",
+        "packets": 195820,
+        "anomalyScore": 0.58,
+        "requests": 31245,
+        "bytes": 25800000
+      },
+      {
+        "timestamp": "2025-10-18T12:32:00.000Z",
+        "packets": 245920,
+        "anomalyScore": 0.85,
+        "requests": 42156,
+        "bytes": 32400000
+      }
+    ]
+  },
+
+  "geo_data_payload": {
+    "description": "Geographic attack source data",
+    "example": [
+      {
+        "country": "RU",
+        "countryName": "Russian Federation",
+        "lat": 61.524,
+        "lng": 105.3188,
+        "count": 145,
+        "attackTypes": {
+          "SYN_flood": 82,
+          "UDP_flood": 45,
+          "HTTP_flooding": 18
+        }
+      },
+      {
+        "country": "CN",
+        "countryName": "China",
+        "lat": 35.8617,
+        "lng": 104.1954,
+        "count": 128,
+        "attackTypes": {
+          "UDP_flood": 65,
+          "DNS_amplification": 38,
+          "HTTP_flooding": 25
+        }
+      }
+    ]
+  },
+
+  "mitigation_request": {
+    "description": "Request to mitigate an attack",
+    "endpoint": "POST /api/v1/mitigate",
+    "example": {
+      "event_id": "evt_1729257896_abc123def",
+      "action": "block_ip",
+      "parameters": {
+        "ip_address": "185.220.101.42",
+        "duration_seconds": 3600,
+        "rule_type": "firewall",
+        "auto_expire": true
+      },
+      "analyst_id": "user_12345",
+      "notes": "Confirmed SYN flood attack targeting production API"
+    }
+  },
+
+  "acknowledge_request": {
+    "description": "Acknowledge an alert",
+    "endpoint": "POST /api/v1/acknowledge",
+    "example": {
+      "event_id": "evt_1729257896_abc123def",
+      "analyst_id": "user_12345",
+      "notes": "Investigating source. Potential false positive.",
+      "timestamp": "2025-10-18T12:36:15.000Z"
+    }
+  },
+
+  "report_generation_request": {
+    "description": "Generate a security report",
+    "endpoint": "POST /api/v1/reports/generate",
+    "example": {
+      "name": "Weekly Security Summary",
+      "type": "summary",
+      "format": "pdf",
+      "timeRange": {
+        "start": "2025-10-11T00:00:00.000Z",
+        "end": "2025-10-18T23:59:59.999Z"
+      },
+      "filters": {
+        "minScore": 0.75,
+        "attackTypes": ["SYN_flood", "UDP_flood"],
+        "countries": ["RU", "CN"]
+      },
+      "sections": [
+        "executive_summary",
+        "attack_statistics",
+        "top_sources",
+        "mitigation_actions",
+        "recommendations"
+      ],
+      "recipients": ["soc@company.com"],
+      "schedule": null
+    }
+  },
+
+  "csv_export_format": {
+    "description": "CSV export format for events",
+    "headers": [
+      "Event ID",
+      "Timestamp",
+      "Source IP",
+      "Source ASN",
+      "Source Country",
+      "Destination IP",
+      "Destination Port",
+      "Protocol",
+      "Attack Type",
+      "Packet Rate",
+      "Byte Rate",
+      "Model Score",
+      "Status",
+      "First Seen",
+      "Last Updated"
+    ],
+    "example_row": [
+      "evt_1729257896_abc123def",
+      "2025-10-18T12:34:56.789Z",
+      "185.220.101.42",
+      "AS64512",
+      "RU",
+      "10.0.0.5",
+      "443",
+      "TCP",
+      "SYN_flood",
+      "145820",
+      "18500000",
+      "0.94",
+      "acknowledged",
+      "2025-10-18T12:34:45.123Z",
+      "2025-10-18T12:36:15.000Z"
+    ]
+  },
+
+  "websocket_connection": {
+    "description": "WebSocket connection for real-time events",
+    "url": "wss://api.ddosshield.example.com/v1/stream",
+    "authentication": {
+      "type": "Bearer",
+      "header": "Authorization: Bearer <JWT_TOKEN>"
+    },
+    "message_types": {
+      "new_event": {
+        "type": "event",
+        "payload": "NetworkEvent object"
+      },
+      "kpi_update": {
+        "type": "kpi",
+        "payload": "KPIMetrics object"
+      },
+      "status_update": {
+        "type": "status",
+        "payload": {
+          "event_id": "string",
+          "old_status": "string",
+          "new_status": "string",
+          "updated_by": "string",
+          "timestamp": "ISO 8601"
+        }
+      },
+      "heartbeat": {
+        "type": "ping",
+        "payload": {
+          "timestamp": "ISO 8601"
+        }
+      }
+    },
+    "client_messages": {
+      "subscribe": {
+        "action": "subscribe",
+        "channels": ["events", "kpi", "status"]
+      },
+      "unsubscribe": {
+        "action": "unsubscribe",
+        "channels": ["kpi"]
+      },
+      "pong": {
+        "action": "pong",
+        "timestamp": "ISO 8601"
+      }
+    }
+  },
+
+  "model_metrics_payload": {
+    "description": "ML model performance metrics",
+    "example": {
+      "version": "v2.4.1",
+      "timestamp": "2025-10-18T12:00:00.000Z",
+      "metrics": {
+        "accuracy": 0.978,
+        "precision": 0.952,
+        "recall": 0.988,
+        "f1_score": 0.970,
+        "auc_roc": 0.995
+      },
+      "confusion_matrix": {
+        "true_positive": 892,
+        "true_negative": 1045,
+        "false_positive": 23,
+        "false_negative": 11
+      },
+      "feature_importance": [
+        { "feature": "packet_rate", "importance": 0.92 },
+        { "feature": "byte_rate", "importance": 0.85 },
+        { "feature": "protocol_entropy", "importance": 0.78 }
+      ],
+      "drift_metrics": {
+        "input_distribution_drift": 0.12,
+        "prediction_drift": 0.08,
+        "concept_drift": 0.15
+      },
+      "training_info": {
+        "trained_at": "2025-10-16T08:00:00.000Z",
+        "training_samples": 500000,
+        "validation_samples": 100000,
+        "epochs": 50,
+        "learning_rate": 0.001
+      }
+    }
+  },
+
+  "rate_limiting": {
+    "description": "API rate limiting headers",
+    "headers": {
+      "X-RateLimit-Limit": "1000",
+      "X-RateLimit-Remaining": "995",
+      "X-RateLimit-Reset": "1729258200",
+      "X-RateLimit-Window": "3600"
+    }
+  },
+
+  "error_responses": {
+    "description": "Standard error response format",
+    "examples": {
+      "validation_error": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Invalid request parameters",
+          "details": [
+            {
+              "field": "model_score",
+              "message": "Score must be between 0.0 and 1.0"
+            }
+          ],
+          "timestamp": "2025-10-18T12:35:00.000Z",
+          "request_id": "req_abc123"
+        }
+      },
+      "authentication_error": {
+        "error": {
+          "code": "AUTHENTICATION_REQUIRED",
+          "message": "Valid JWT token required",
+          "timestamp": "2025-10-18T12:35:00.000Z",
+          "request_id": "req_abc124"
+        }
+      },
+      "rate_limit_error": {
+        "error": {
+          "code": "RATE_LIMIT_EXCEEDED",
+          "message": "Too many requests. Please try again later.",
+          "retry_after": 60,
+          "timestamp": "2025-10-18T12:35:00.000Z",
+          "request_id": "req_abc125"
+        }
+      }
+    }
+  }
+}

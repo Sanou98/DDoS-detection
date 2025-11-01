@@ -1,0 +1,76 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║  ✅ DASHBOARD DDOS - INTÉGRATION COMPLÈTE DES VISUALISATIONS       ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+📅 Date: 22 octobre 2025
+🎯 Objectif: Afficher les scores des modèles ANN/CNN/LSTM + graphiques
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ CE QUI A ÉTÉ FAIT:
+
+1. ✅ Types TypeScript mis à jour (model_scores)
+2. ✅ Scores des 3 modèles affichés dans chaque alerte:
+   - 🔵 ANN (40%)
+   - 🟣 CNN (30%)
+   - 🩷 LSTM (30%)
+   - 🟢 Ensemble (score final)
+
+3. ✅ Nouveau composant AttackStatsChart créé avec 3 graphiques:
+   - 📊 Distribution des attaques (barres)
+   - 🥧 Répartition circulaire
+   - 📈 Performance des modèles
+
+4. ✅ KPIs calculés en temps réel depuis les vrais événements
+5. ✅ Bibliothèque recharts installée
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📁 FICHIERS MODIFIÉS:
+
+✏️  src/types/index.ts
+✏️  src/components/AlertCard.tsx
+✏️  src/pages/Dashboard.tsx
+➕  src/components/AttackStatsChart.tsx (nouveau)
+➕  GUIDE_VISUALISATIONS.md (nouveau)
+➕  CHECKLIST.md (nouveau)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 POUR VOIR LES CHANGEMENTS:
+
+1. Rafraîchir le navigateur: Ctrl+R sur http://localhost:3000
+2. Ouvrir la console (F12) pour vérifier la connexion WebSocket
+3. Cliquer sur une alerte → voir les 4 scores des modèles
+4. Scroller en bas → voir les graphiques statistiques
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🐛 SI PROBLÈME:
+
+❌ Les scores ne s'affichent pas
+   → Relancer l'API: python api\ddos_api.py
+
+❌ Pas assez de données
+   → Simuler: python test_alerts.py
+
+❌ Erreur recharts
+   → npm install recharts
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 DOCUMENTATION COMPLÈTE:
+
+- GUIDE_VISUALISATIONS.md  → Guide détaillé
+- CHECKLIST.md             → Liste de vérification
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ RÉSULTAT:
+
+✅ Scores individuels ANN/CNN/LSTM visibles
+✅ Graphiques interactifs avec recharts
+✅ KPIs en temps réel
+✅ Mises à jour fluides via WebSocket
+
+🎉 TOUT EST PRÊT POUR LA DÉMO!
